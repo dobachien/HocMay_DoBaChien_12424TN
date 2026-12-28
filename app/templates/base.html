@@ -1,0 +1,72 @@
+
+<!doctype html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#ffffff">
+
+    <title>{% block title %}Kiểm toán mô hình thu nhập{% endblock %}</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet">
+</head>
+
+<body>
+
+    <header class="site-header">
+        <div class="header-container">
+
+            <a href="/" class="brand">
+                <span class="brand-icon">IA</span>
+                <span class="brand-name">Kiểm toán mô hình thu nhập</span>
+            </a>
+
+            <nav class="main-nav">
+                <a href="/"
+                   class="{% if request.path == '/' %}active{% endif %}">
+                    Giới thiệu
+                </a>
+
+                <a href="/demo"
+                   class="{% if request.path == '/demo' %}active{% endif %}">
+                    Dự đoán
+                </a>
+
+                <a href="/dashboard"
+                   class="{% if request.path == '/dashboard' %}active{% endif %}">
+                    Đánh giá và model card
+                </a>
+            </nav>
+
+        </div>
+    </header>
+
+    <main class="main-container">
+
+        {% if warning %}
+        <div class="warning">
+            <span class="warning-icon">⚠</span>
+            <p>{{ warning }}</p>
+        </div>
+        {% endif %}
+
+        {% block content %}
+        {% endblock %}
+
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-container">
+            <span>PROJECT 14 · MACHINE LEARNING</span>
+            <span>Income Model Audit</span>
+        </div>
+    </footer>
+
+</body>
+</html>

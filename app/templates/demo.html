@@ -1,0 +1,269 @@
+```html
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="page-heading">
+    <div>
+        <span class="section-label">INCOME PREDICTION</span>
+        <h2>Dự đoán thu nhập cá nhân</h2>
+        <p>Nhập thông tin để hệ thống ước tính xác suất thu nhập trên 50.000 USD/năm.</p>
+    </div>
+
+    <div class="evaluation-badge">
+        ● Demo mode
+    </div>
+</div>
+
+<div class="demo-layout">
+
+    <!-- FORM -->
+    <section class="demo-form-card">
+
+        <div class="section-title">
+            <div>
+                <span class="section-label">INPUT INFORMATION</span>
+                <h3>Thông tin đầu vào</h3>
+                <p>Vui lòng điền đầy đủ các trường thông tin.</p>
+            </div>
+            <span class="section-icon">✎</span>
+        </div>
+
+        <div class="form-note">
+            <strong>Hướng dẫn:</strong>
+            Tuổi tính bằng năm, giờ làm tính theo tuần,
+            capital gain/loss tính bằng USD và education_num
+            thể hiện bậc học.
+        </div>
+
+        <form id="form">
+
+            <div class="form-grid">
+
+                {% for name, rule in schema.items() %}
+
+                <div class="form-field">
+
+                    <label for="{{ name }}">
+                        {{ name | replace('_', ' ') | title }}
+                        <span class="required">*</span>
+                    </label>
+
+                    {% if "min" in rule %}
+
+                        <input
+                            type="number"
+                            id="{{ name }}"
+                            name="{{ name }}"
+                            min="{{ rule['min'] }}"
+                            max="{{ rule['max'] }}"
+                            data-number
+                            placeholder="{{ rule['min'] }} - {{ rule['max'] }}"
+                            required
+                        >
+
+                        <small>Giá trị hợp lệ: {{ rule['min'] }} đến {{ rule['max'] }}</small>
+
+                    {% else %}
+
+                        <select id="{{ name }}" name="{{ name }}" required>
+                            <option value="">-- Chọn thông tin --</option>
+
+                            {% for v in rule['values'] %}
+                                <option value="{{ v }}">{{ v }}</option>
+                            {% endfor %}
+
+                        </select>
+
+                    {% endif %}
+
+                </div>
+
+                {% endfor %}
+
+            </div>
+
+            <div class="form-actions">
+                <button type="reset" class="btn-reset">
+                    Làm mới
+                </button>
+
+                <button type="submit" id="submitBtn" class="btn-predict">
+                    <span>✦</span>
+                    Tính xác suất
+                </button>
+            </div>
+
+        </form>
+
+    </section>
+
+
+    <!-- RESULT -->
+    <aside class="result-card">
+
+        <div class="result-top">
+            <span class="section-label">PREDICTION RESULT</span>
+            <div class="result-icon">↗</div>
+        </div>
+
+        <h3>Kết quả dự đoán</h3>
+
+        <p class="result-description">
+            Kết quả sẽ xuất hiện sau khi bạn gửi thông tin đầu vào.
+        </p>
+
+        <div id="result" class="result-output">
+
+            <div class="empty-result">
+                <div class="empty-icon">◎</div>
+                <strong>Chưa có kết quả</strong>
+                <p>Hoàn thành biểu mẫu và nhấn Tính xác suất.</p>
+            </div>
+
+        </div>
+
+        <div class="result-disclaimer">
+            <strong>⚠ Lưu ý</strong>
+            <p>
+                Đây là kết quả dự đoán phục vụ mục đích học tập
+                và nghiên cứu, không sử dụng cho quyết định tuyển dụng,
+                tín dụng hoặc đánh giá cá nhân trong thực tế.
+            </p>
+        </div>
+
+    </aside>
+
+</div>
+
+
+<script>
+    const form = document.getElementById("form");
+    const output = document.getElementById("result");
+    const submitBtn = document.getElementById("submitBtn");
+
+    form.addEventListener("submit", async (event) => {
+
+        event.preventDefault();
+
+        if (!form.reportValidity()) return;
+
+        const data = {};
+
+        for (const field of form.querySelectorAll("input, select")) {
+            data[field.name] =
+                field.dataset.number !== undefined
+                    ? Number(field.value)
+                    : field.value;
+        }
+
+        submitBtn.disabled = true;
+        submitBtn.textContent = "Đang xử lý...";
+        
+        output.innerHTML = `
+            <div class="loading-result">
+                Đang phân tích dữ liệu và tính xác suất...
+            </div>
+        `;
+
+        try {
+
+            const response = await fetch("/api/demo-score", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify(data)
+            });
+
+            const result = await response.json();
+
+            if (!response.ok) {
+            const errorMessage = Array.isArray(result.errors)
+                ? result.errors.join("\n")
+                : result.error || result.message || "Dữ liệu không hợp lệ.";
+
+            throw new Error(errorMessage);
+        }
+
+            const probability = Number(result.probability);
+
+            if (!Number.isFinite(probability) ||
+                probability < 0 || probability > 1) {
+                throw new Error("API trả về xác suất không hợp lệ.");
+            }
+
+            const percent = (probability * 100).toFixed(2);
+
+            const predicted = result.predicted;
+
+            output.innerHTML = `
+                <div class="prediction-success">
+
+                    <span class="result-label">XÁC SUẤT THU NHẬP TRÊN 50K</span>
+
+                    <div class="probability-value">
+                        ${percent}%
+                    </div>
+
+                    <div class="probability-track">
+                        <div class="probability-fill"
+                             style="width: ${percent}%"></div>
+                    </div>
+
+                    <div class="prediction-status">
+                        <span>Kết quả phân loại</span>
+                        <strong>
+                            ${predicted === 1 || predicted === true || predicted === ">50K"
+                                ? "Trên 50.000 USD"
+                                : "Không trên 50.000 USD"}
+                        </strong>
+                    </div>
+
+                    <div class="prediction-detail">
+                        <p><span>Mô hình</span><strong>${escapeHTML(result.model ?? "N/A")}</strong></p>
+                        <p><span>Ngưỡng</span><strong>${escapeHTML(String(result.threshold ?? "N/A"))}</strong></p>
+                    </div>
+
+                </div>
+            `;
+
+            if (result.warning) {
+                output.insertAdjacentHTML(
+                    "beforeend",
+                    `<div class="result-api-warning">${escapeHTML(String(result.warning))}</div>`
+                );
+            }
+
+        } catch (error) {
+
+            output.innerHTML = `
+                <div class="result-error">
+                    <strong>Không thể dự đoán</strong>
+                  <p>${escapeHTML(error.message).replace(/\n/g, "<br>")}</p>
+                </div>
+            `;
+
+        } finally {
+
+            submitBtn.disabled = false;
+            submitBtn.innerHTML = "<span>✦</span> Tính xác suất";
+
+        }
+
+    });
+
+    function escapeHTML(value) {
+        return String(value).replace(/[&<>"']/g, char => ({
+            "&": "&amp;",
+            "<": "&lt;",
+            ">": "&gt;",
+            '"': "&quot;",
+            "'": "&#39;"
+        })[char]);
+    }
+
+</script>
+
+{% endblock %}
+```

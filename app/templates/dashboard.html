@@ -1,0 +1,183 @@
+
+{% extends "base.html" %}
+
+{% block title %}Đánh giá mô hình | Income Analytics{% endblock %}
+
+{% block content %}
+
+<!-- PAGE HEADING -->
+<section class="page-heading">
+    <div>
+        <span class="section-label">MODEL EVALUATION</span>
+        <h2>Đánh giá hiệu suất mô hình</h2>
+        <p>Kết quả đánh giá trên tập dữ liệu kiểm thử độc lập (Test Set).</p>
+    </div>
+
+    <div class="evaluation-badge">
+        ● Test evaluation
+    </div>
+</section>
+
+
+<!-- MODEL CARD -->
+<section class="dashboard-section">
+
+    <div class="section-title">
+        <div>
+            <span class="section-label">MODEL INFORMATION</span>
+            <h3>Model Card</h3>
+            <p>Thông tin về mô hình đang được triển khai trong ứng dụng.</p>
+        </div>
+        <span class="section-icon">▤</span>
+    </div>
+
+    <div class="model-card">
+
+        <div class="model-card-header">
+            <div class="model-icon">ML</div>
+            <div>
+                <h3>{{ served }}</h3>
+                <p>Mô hình đang được sử dụng cho ứng dụng demo.</p>
+            </div>
+        </div>
+
+        <div class="model-card-content">
+
+            <div class="info-item">
+                <span class="info-label">Đầu vào nhạy cảm</span>
+                <strong>Không sử dụng sex/race</strong>
+            </div>
+
+            <div class="info-item">
+                <span class="info-label">Mục tiêu dự đoán</span>
+                <strong>Thu nhập trên 50.000 USD/năm</strong>
+            </div>
+
+            <div class="info-item">
+                <span class="info-label">Nguồn dữ liệu</span>
+                <strong>Adult Census Income (1994)</strong>
+            </div>
+
+        </div>
+
+        <div class="model-warning">
+            <h4>⚠ Những hạn chế cần lưu ý</h4>
+            <ul>
+                <li>
+                    Không sử dụng sex/race làm đầu vào không đồng nghĩa
+                    với việc mô hình hoàn toàn công bằng. Các biến như
+                    relationship và occupation có thể đóng vai trò biến đại diện.
+                </li>
+                <li>
+                    Dữ liệu được thu thập từ năm 1994. Ngưỡng thu nhập
+                    50.000 USD chưa được điều chỉnh theo lạm phát.
+                </li>
+                <li>
+                    Kết quả dự đoán không chứng minh mối quan hệ nhân quả.
+                </li>
+            </ul>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- OVERALL EVALUATION -->
+<section class="dashboard-section">
+
+    <div class="section-title">
+        <div>
+            <span class="section-label">OVERALL PERFORMANCE</span>
+            <h3>Đánh giá tổng thể</h3>
+            <p>Các chỉ số hiệu suất của mô hình trên tập Test.</p>
+        </div>
+    </div>
+
+    <div class="table-card">
+        <div class="table-responsive">
+            {{ overall | safe }}
+        </div>
+    </div>
+
+</section>
+
+
+<!-- GROUP EVALUATION -->
+<section class="dashboard-section">
+
+    <div class="section-title">
+        <div>
+            <span class="section-label">FAIRNESS AUDIT</span>
+            <h3>Đánh giá theo nhóm</h3>
+            <p>
+                Phân tích sự khác biệt về hiệu suất dự đoán
+                giữa các nhóm dữ liệu.
+            </p>
+        </div>
+    </div>
+
+    <div class="table-card">
+        <div class="table-responsive">
+            {{ groups | safe }}
+        </div>
+    </div>
+
+    <div class="fairness-note">
+        <strong>⚠ Lưu ý khi đánh giá công bằng</strong>
+        <p>
+            Sự khác biệt giữa các chỉ số của các nhóm có thể phản ánh
+            sự chênh lệch trong dữ liệu và kết quả dự đoán.
+            Không thể kết luận mô hình công bằng chỉ dựa trên một chỉ số.
+            Cần xem xét đồng thời tỷ lệ dự đoán đúng, tỷ lệ dương tính giả,
+            tỷ lệ dương tính thật và quy mô mẫu của từng nhóm.
+        </p>
+    </div>
+
+</section>
+
+
+<!-- VISUALIZATION -->
+<section class="dashboard-section">
+
+    <div class="section-title">
+        <div>
+            <span class="section-label">DATA VISUALIZATION</span>
+            <h3>Biểu đồ phân tích</h3>
+            <p>Hình ảnh trực quan được tạo trong quá trình đánh giá mô hình.</p>
+        </div>
+    </div>
+
+    <div class="chart-grid">
+
+        <div class="chart-card">
+            <h4>Phân tích dữ liệu</h4>
+            <img src="{{ url_for('figure', name='eda.png') }}"
+                 alt="Biểu đồ phân tích dữ liệu"
+                 loading="lazy">
+        </div>
+
+        <div class="chart-card">
+            <h4>Đánh giá mô hình</h4>
+            <img src="{{ url_for('figure', name='test.png') }}"
+                 alt="Biểu đồ đánh giá mô hình"
+                 loading="lazy">
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- FINAL NOTE -->
+<div class="fairness-note">
+    <strong>Phạm vi sử dụng kết quả</strong>
+    <p>
+        Các kết quả trên được sử dụng cho mục đích học tập và nghiên cứu.
+        Mô hình được đánh giá trên bộ dữ liệu Adult Census Income năm 1994,
+        vì vậy không nên sử dụng kết quả này để đưa ra quyết định
+        tuyển dụng, lương, tín dụng hoặc phúc lợi trong thực tế.
+    </p>
+</div>
+
+{% endblock %}

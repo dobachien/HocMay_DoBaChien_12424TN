@@ -1,0 +1,203 @@
+```html
+{% extends "base.html" %}
+
+{% block title %}Giới thiệu | Income Analytics{% endblock %}
+
+{% block content %}
+
+
+
+
+<!-- HERO SECTION -->
+<section class="hero-section">
+
+    <div class="hero-content">
+
+        <span class="section-label">PROJECT 14 · MACHINE LEARNING</span>
+
+        <h2>
+            Phân tích và dự đoán
+            <span class="hero-highlight">thu nhập cá nhân</span>
+        </h2>
+
+        <p class="hero-description">
+            Xây dựng mô hình học máy nhằm ước tính xác suất một cá nhân
+            có thu nhập trên 50.000 USD/năm, đồng thời đánh giá hiệu suất
+            và kiểm toán sự khác biệt giữa các nhóm dữ liệu.
+        </p>
+
+        <div class="hero-actions">
+            <a href="/demo" class="btn-predict">
+                Bắt đầu dự đoán <span>→</span>
+            </a>
+
+            <a href="/dashboard" class="btn-secondary">
+                Xem kết quả đánh giá
+            </a>
+        </div>
+
+    </div>
+
+    <div class="hero-visual">
+        <div class="visual-card">
+            <div class="visual-card-top">
+                <span>MODEL ANALYTICS</span>
+                <span class="visual-dot"></span>
+            </div>
+
+            <div class="visual-chart">
+                <div class="chart-bar bar-1"></div>
+                <div class="chart-bar bar-2"></div>
+                <div class="chart-bar bar-3"></div>
+                <div class="chart-bar bar-4"></div>
+                <div class="chart-bar bar-5"></div>
+                <div class="chart-bar bar-6"></div>
+                <div class="chart-bar bar-7"></div>
+            </div>
+
+            <div class="visual-card-bottom">
+                <div>
+                    <strong>Machine Learning</strong>
+                    <small>Income prediction system</small>
+                </div>
+                <div class="visual-icon">ML</div>
+            </div>
+        </div>
+    </div>
+
+</section>
+
+
+<!-- PROJECT OVERVIEW -->
+<section class="dashboard-section">
+
+    <div class="section-title">
+        <div>
+            <span class="section-label">PROJECT OVERVIEW</span>
+            <h3>Tổng quan dự án</h3>
+            <p>Những nội dung chính được triển khai trong đồ án.</p>
+        </div>
+    </div>
+
+    <div class="overview-grid">
+
+        <div class="overview-card">
+            <div class="overview-icon">01</div>
+            <h4>Dự đoán thu nhập</h4>
+            <p>
+                Ước tính xác suất thu nhập của một cá nhân vượt
+                ngưỡng 50.000 USD/năm dựa trên các đặc trưng đầu vào.
+            </p>
+        </div>
+
+        <div class="overview-card">
+            <div class="overview-icon">02</div>
+            <h4>So sánh mô hình</h4>
+            <p>
+                Sử dụng Logistic Regression làm mô hình baseline
+                và Random Forest để so sánh hiệu suất dự đoán.
+            </p>
+        </div>
+
+        <div class="overview-card">
+            <div class="overview-icon">03</div>
+            <h4>Kiểm toán sai lệch</h4>
+            <p>
+                Phân tích sự khác biệt về kết quả dự đoán
+                và hiệu suất mô hình giữa các nhóm dữ liệu.
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- WORKFLOW -->
+<section class="dashboard-section">
+
+    <div class="section-title">
+        <div>
+            <span class="section-label">PROJECT WORKFLOW</span>
+            <h3>Quy trình thực hiện</h3>
+            <p>Các bước chính trong quá trình xây dựng hệ thống.</p>
+        </div>
+    </div>
+
+    <div class="workflow-grid">
+
+        <div class="workflow-item">
+            <span class="workflow-number">01</span>
+            <div>
+                <h4>Thu thập dữ liệu</h4>
+                <p>Sử dụng bộ dữ liệu Adult Census Income.</p>
+            </div>
+        </div>
+
+        <div class="workflow-item">
+            <span class="workflow-number">02</span>
+            <div>
+                <h4>Tiền xử lý dữ liệu</h4>
+                <p>Làm sạch, mã hóa và chuẩn bị các đặc trưng.</p>
+            </div>
+        </div>
+
+        <div class="workflow-item">
+            <span class="workflow-number">03</span>
+            <div>
+                <h4>Huấn luyện mô hình</h4>
+                <p>Xây dựng Logistic Regression và Random Forest.</p>
+            </div>
+        </div>
+
+        <div class="workflow-item">
+            <span class="workflow-number">04</span>
+            <div>
+                <h4>Đánh giá và kiểm toán</h4>
+                <p>Đánh giá hiệu suất và phân tích sai lệch theo nhóm.</p>
+            </div>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- DATASET INFORMATION -->
+<section class="dataset-section">
+
+    <div class="dataset-content">
+        <span class="section-label">DATASET INFORMATION</span>
+        <h3>Bộ dữ liệu Adult Census Income</h3>
+
+        <p>
+            Dự án sử dụng bộ dữ liệu Adult, được xây dựng từ dữ liệu
+            điều tra dân số Hoa Kỳ năm 1994. Mỗi bản ghi mô tả một cá nhân
+            với các thông tin về độ tuổi, trình độ học vấn, nghề nghiệp,
+            tình trạng hôn nhân và một số đặc trưng khác.
+        </p>
+
+        <div class="dataset-tags">
+            <span>UCI Machine Learning Repository</span>
+            <span>Adult Dataset</span>
+            <span>Classification</span>
+        </div>
+    </div>
+
+</section>
+
+
+<!-- IMPORTANT NOTE -->
+<div class="fairness-note">
+    <strong>⚠ Phạm vi và giới hạn nghiên cứu</strong>
+    <p>
+        Đơn vị quan sát là một bản ghi điều tra dân số Hoa Kỳ năm 1994.
+        Kết quả mô hình không đại diện cho tình hình thu nhập hiện tại
+        hoặc tại Việt Nam. Hệ thống chỉ phục vụ mục đích học tập và nghiên cứu,
+        không được sử dụng để đưa ra quyết định tuyển dụng, tín dụng
+        hoặc đánh giá cá nhân trong thực tế.
+    </p>
+</div>
+
+{% endblock %}
+```
